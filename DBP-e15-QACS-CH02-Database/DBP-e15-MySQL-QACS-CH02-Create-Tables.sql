@@ -253,12 +253,12 @@ INSERT INTO SALE_ITEM VALUES(15, 1, 23, 800.00);
 
 /********************************************************************************/
 
-
+use qacs_ch02;
 -- A
 SELECT * FROM CUSTOMER;
 SELECT * FROM ITEM;
 SELECT * FROM SALE;
--- SELECT * FROM SALE_ITEM;
+SELECT * FROM SALE_ITEM;
 
 -- B
 SELECT LastName, FirstName, Phone
@@ -275,12 +275,12 @@ total_sales_over_100
 FROM CUSTOMER, SALE
 WHERE TOTAL > 100.00;
 
--- E NOT WORKING
+-- E 
 SELECT LastName, FirstName, Phone
 FROM CUSTOMER
 WHERE FirstName  LIKE "%D";
 
--- F, Not correct, LASTNAME INCLUDES NE
+-- F
 SELECT LastName, FirstName, Phone
 FROM CUSTOMER
 WHERE LastName LIKE "%ne%";
@@ -353,12 +353,7 @@ SELECT LastName, FirstName, Phone
 )
 ORDER BY LastName ASC, FirstName DESC;
 
--- Q NOT WORKING
--- 	SELECT C.LastName, C.FirstName, C.Phone
---     FROM CUSTOMER C, ITEM I
---     WHERE C.CustomerID = I.ITEM
--- 	AND ItemDescription = "Desk Lamp" 
--- 	ORDER BY LastName ASC, FirstName DESC;
+-- Q 
 SELECT DISTINCT C.LastName, C.FirstName, C.Phone
 FROM CUSTOMER C, SALE S, SALE_ITEM SI, ITEM I
 WHERE C.CustomerID = S.CustomerID
@@ -367,13 +362,7 @@ WHERE C.CustomerID = S.CustomerID
   AND I.ItemDescription = 'Desk Lamp'
 ORDER BY C.LastName ASC, C.FirstName DESC;
 
--- S NOT WORKING
--- 	SELECT C.LastName, C.FirstName, C.Phone
---     FROM CUSTOMER C
---     JOIN ITEM I
---     ON C.CustomerID = I.CustomerID
--- 	WHERE ItemDescription = "Desk Lamp" 
--- 	ORDER BY LastName ASC, FirstName DESC;
+-- S 
 SELECT DISTINCT C.LastName, C.FirstName, C.Phone
 FROM CUSTOMER C
 JOIN SALE S ON C.CustomerID = S.CustomerID
@@ -400,10 +389,6 @@ LEFT JOIN ITEM I ON SI.ItemID = I.ItemID
 ORDER BY I.ItemDescription ASC, C.LastName ASC, C.FirstName DESC;
 
 -- V
--- SELECT CustomerLastName, CustomerFirstName, ReferredByLastName, ReferredByFirstName
--- FROM CUSTOMERS
--- WHERE ReferredBy;
-
 SELECT 
     C.LastName AS CustomerLastName, 
     C.FirstName AS CustomerFirstName, 
